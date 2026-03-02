@@ -22,7 +22,7 @@
                             <p id="show-page-content">
                                 <%= blog.content.charAt(0).toUpperCase() + blog.content.slice(1) %>
                             </p>
-                            <% if (currUser && currUser._id.equals(blog.author._id)) { %>
+                            <% if(currUser && (blog.author.equals(currUser._id) || currUser.role === 'admin')) { %>
                                 <div class="show-page-btn">
                                     <a href="/api/blogs/<%= blog._id %>/edit"><i
                                             class="fa-solid fa-pen-to-square"></i>Edit</a>
@@ -57,7 +57,7 @@
                                     <%= review.comment %>
                         </p>
 
-                        <% if(currUser && currUser._id.equals(review.author._id)) { %>
+                        <% if(currUser && (review.author.equals(currUser._id) || currUser.role === 'admin')) { %>
                             <form action="/api/blogs/<%= blog._id %>/reviews/<%= review._id %>?_method=DELETE"
                                 method="post">
                                 <button class="show-page-comment-delete-btn">Delete</button>
