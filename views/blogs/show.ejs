@@ -1,0 +1,85 @@
+<% layout("layouts/boilerplate.ejs") %>
+
+    <div class="show-page-outer-container">
+        <div class="show-page-container">
+            <div class="show-page-content-container">
+
+                <a id="show-page-category">
+                    <%= blog.category.charAt(0).toUpperCase() + blog.category.slice(1) %>
+                </a>
+
+                <h2 id="show-page-title">
+                    <%= blog.title.charAt(0).toUpperCase() + blog.title.slice(1) %>
+                </h2>
+
+                <p id="show-page-usr-info"><i class="fa-solid fa-circle-user"></i> <strong>
+                        <%= blog.author.name %>
+                    </strong>. <small>
+                        <%= blog.updatedAt.toDateString().split(" ").slice(1)%></small></p>
+
+                <img src=" <%=blog.image.url %> " alt="Blog-image" id="show-page-img">
+
+                            <p id="show-page-content">
+                                <%= blog.content.charAt(0).toUpperCase() + blog.content.slice(1) %>
+                            </p>
+                            <% if (currUser && currUser._id.equals(blog.author._id)) { %>
+                                <div class="show-page-btn">
+                                    <a href="/api/blogs/<%= blog._id %>/edit"><i
+                                            class="fa-solid fa-pen-to-square"></i>Edit</a>
+                                    <form method="post" action="/api/blogs/<%= blog._id %>?_method=DELETE">
+                                        <button id="show-page-delete-btn"><i
+                                                class="fa-solid fa-trash-can"></i>Delete</button>
+                                    </form>
+                                </div>
+                                <% } %>
+            </div>
+
+
+
+            <hr id="show-page-hr">
+
+
+
+            <div class="show-page-comment-container">
+                <h3 id="show-page-comment-heading">Comments</h3>
+
+                <% for(let review of blog.reviews) { %>
+                    <div class="show-page-comment-info-box">
+                        <p id="show-page-comment-info">
+                            <i class="fa-solid fa-circle-user"></i>
+                            <strong>
+                                <%= review.author.username %>
+                            </strong> . <small>
+                                <%= review.createdAt.toDateString().split(" ").slice(1) %></small>
+                        </p>
+
+                        <p id=" show-page-comment-content">
+                                    <%= review.comment %>
+                        </p>
+
+                        <% if(currUser && currUser._id.equals(review.author._id)) { %>
+                            <form action="/api/blogs/<%= blog._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                method="post">
+                                <button class="show-page-comment-delete-btn">Delete</button>
+                            </form>
+                            <% } %>
+                    </div>
+                    <% } %>
+
+                        <% if(blog.reviews.length===0) { %>
+                            <p>No comments yet. Be the first to comment!</p>
+                            <% } %>
+
+                                <form action="/api/blogs/<%= blog._id %>/reviews" id="show-page-comment-form"
+                                    method="post">
+                                    <input type="text" placeholder="Write a comment..."
+                                        id="show-page-comment-form-input" name="review">
+                                    <button id="show-page-comment-form-btn">Post Comment</button>
+                                </form>
+
+            </div>
+
+
+        </div>
+
+    </div>

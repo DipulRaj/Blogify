@@ -1,0 +1,93 @@
+<% layout("layouts/boilerplate.ejs") %>
+
+    <!-- ---------------- Blog-Hero-Section ------------------ -->
+
+    <div class="blog-hero-section">
+        <h1>Share Your Stories, <br> Read What Matters</h1>
+
+        <p>Join our community and discover amazing blogs! </p>
+
+        <a href="/api/blogs/new">Create Blogs</a>
+    </div>
+
+    <!-- ---------------- Popular-Tags-Section ------------------ -->
+
+    <div class="popular-tags-outer-box">
+        <div class="popular-tags">
+            <h3>Popular Tags</h3>
+            <hr>
+            <ul>
+                <li><a href="">Travel</a></li>
+                <li><a href="">Lifestyle</a></li>
+                <li><a href="">Tech</a></li>
+                <li><a href="">Food</a></li>
+                <li><a href="">Health</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <!-- ---------------- Latest-Blogs-Section ------------------ -->
+
+        <diV class="featured-block-section" id="featured-block-section">
+            <h1 id="blog-featured-heading">Latest Blogs</h1>
+            <div class="featured-block-group latest-blogs-section">
+                <% for(blog of ltBlogs){%>
+                    <a href="/api/blogs/<%= blog._id %>">
+                        <div class="featured-block-box latest-blogs-box">
+                            <div class="featured-block-box-img">
+                                <img src="<%= blog.image.url %>" alt="blog-listing-image" loading="lazy" >
+                            </div>
+
+                            <div class="featured-block-box-descprip">
+                                <h3>
+                                    <%= blog.shortTitle %>
+                                </h3>
+                                <p>
+                                    <%= blog.shortContent %>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                    <%}%>
+            </div>
+
+            <!-- <div id="featured-block-expand-btn">
+            <a href=""><button>Browse More ></button></a>
+        </div> -->
+
+        </diV>
+
+
+
+        <!-- ---------------- Featured-Blogs-Section ------------------ -->
+
+        <diV class="featured-block-section">
+            <h1 id="blog-featured-heading">Featured Blogs</h1>
+            <div class="featured-block-group">
+                <% for(blog of blogs){%>
+                    <a href="/api/blogs/<%= blog._id %>">
+                        <div class="featured-block-box">
+                            <div class="featured-block-box-img">
+                                <img src="<%= blog.image.url %>" alt="blog-listing-image">
+                            </div>
+
+                            <div class="featured-block-box-descprip">
+                                <h3>
+                                    <%= blog.shortTitle %>
+                                </h3>
+                                <p>
+                                    <%= blog.shortContent %>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                    <%}%>
+            </div>
+   
+
+            <div id="featured-block-expand-btn">
+                <button id="loadMoreBtn">View More</button>
+            </div>
+
+        </diV>

@@ -1,0 +1,55 @@
+<% layout("layouts/boilerplate.ejs") %>
+
+    <div class="form-body">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Create New Blog</h2>
+                <hr>
+            </div>
+
+            <form action="/api/blogs" method="POST" class="form" id="form" enctype="multipart/form-data">
+                <div class="form-control">
+                    <label for="title">Blog Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enetr blog title">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <small class="small">Error message</small>
+                </div>
+
+                <div class="form-control">
+                    <label for="category">Category</label>
+                    <select name="category" id="category">
+                        <option value="">Choose Category</option>
+                        <option value="travel">Travel</option>
+                        <option value="lifestyle">lifestyle</option>
+                        <option value="tech">Tech</option>
+                        <option value="food">Food</option>
+                        <option value="health">Health</option>
+                    </select>
+                    <i class="fa-solid fa-circle-check"></i>
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <small class="small" >Error message</small>
+                </div>
+
+                <div class="form-control">
+                    <label for="image">Image</label>
+                    <input type="file" id="image" name="image" accept="image/*" >
+                    <i class="fa-solid fa-circle-check"></i>
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <small class="small">Error message</small>
+                </div>
+
+                <div class="form-control">
+                    <label for="content">Blog Content</label>
+                    <textarea name="content" id="content" placeholder="Write your blog..." cols="40"
+                        rows="8"></textarea>
+                    <i class="fa-solid fa-circle-check"></i>
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <small class="small">Error message</small>
+                </div>
+
+                <button id="form-btn">Publish Blog</button>
+
+            </form>
+        </div>
+    </div>

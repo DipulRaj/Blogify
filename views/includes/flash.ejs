@@ -1,0 +1,15 @@
+<div class="flash-box">
+    <% if(success && success.length) { %>
+        <div class="alert alert-success">
+            <span class="msg-text">✅ <%= success %></span>
+            <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+        </div>
+    <% } %>
+
+    <% if(error && error.length) { %>
+        <div class="alert alert-error">
+            <span class="msg-text">❌ <%= error %></span>
+            <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+        </div>
+    <% } %>
+</div>

@@ -1,0 +1,59 @@
+<div class="navigation-bar">
+    <div id="navigation-bar-heading">
+        <h3>Blogify</h3>
+    </div>
+
+    <div class="navigation-bar-links">
+        <li><a href="/api/blogs">Home</a></li>
+        <li><a href="/api/blogs">Blog</a></li>
+        <li id="navigation-bar-links-about"><a href="">About</a></li>
+    </div>
+
+    <div id="navigation-bar-btns-group">
+        <% if(!currUser) { %>
+            <a href="/api/auth/login" class="navigation-bar-btn login">Login</a>
+            <a href="/api/auth/register" class="navigation-bar-btn signup">Sign Up</a>
+        <% } %>
+
+        <% if(currUser) { %>
+            <a type="button" id="dashboard-user-icon"><i class="fa-solid fa-circle-user logged-in-user"></i></a>
+
+            <div class="user-dashboard-container" id="user-dashboard-container">
+                <div class="user-dashboard-username">
+                    <p><Strong><%= currUser.name %></Strong></p>
+                    <p><small>@<%= currUser.username %></small></p>
+                </div>
+
+                <hr>
+
+                <a href="#">
+                    <div>
+                        <p><i class="fa-solid fa-file"></i> My Blogs</p>
+                        <i class="fa-solid fa-angle-right dash-icon"></i>
+                    </div>
+                </a>
+
+                <a href="#">
+                    <div >
+                        <p><i class="fa-solid fa-pencil"></i> Edit Profile</p>
+                        <i class="fa-solid fa-angle-right dash-icon"></i>
+                    </div>
+                </a>
+
+                <a href="#">
+                    <div>
+                        <p><i class="fa-solid fa-lock"></i> Change Password</p>
+                        <i class="fa-solid fa-angle-right dash-icon"></i>
+                    </div>
+                </a>
+
+                <a href="/api/auth/logout">
+                    <div id="dashboard-logout">
+                        <p><i class="fa-solid fa-power-off"></i> Logout</p>
+                    </div>
+                </a>
+            </div>
+
+        <% } %>   
+    </div>
+</div>
